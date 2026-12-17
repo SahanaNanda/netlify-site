@@ -1,0 +1,10 @@
+{
+  "name": "medical-care-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive glass-style tour of a family medical care app",
+  "scripts": {
+    "dev": "npx netlify-cli dev --dir=public",
+    "deploy": "npx netlify-cli deploy --prod --dir=public"
+  }
+}

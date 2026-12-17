@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🩺%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medical Care: your family’s health in one place</title>
+<meta name="claude:search" content="An interactive seven-step tour of a family medical care app. You create family profiles, store records and prescriptions, find doctors, book appointments, join a virtual consultation, pay with OTP and claim insurance. Frosted iOS-style glass design with animated hospital characters on the loading screens. Similar to a telehealth or health-records product demo.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--a:#e6f0ff;--b:#f3e8ff;--ink:#10213a;--mut:#56677f;--gl:rgba(255,255,255,.45);--st:rgba(255,255,255,.8);--ac:#0a84ff;--ok:#0a84ff;--bad:#ff3d8b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--a:#0b1630;--b:#1a1038;--ink:#eaf1ff;--mut:#a3b3cc;--gl:rgba(32,44,80,.5);--st:rgba(255,255,255,.2)}}
+:root[data-theme="dark"]{--a:#0b1630;--b:#1a1038;--ink:#eaf1ff;--mut:#a3b3cc;--gl:rgba(32,44,80,.5);--st:rgba(255,255,255,.2)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--a)}
+body{margin:0;min-height:100vh;font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--a),var(--b));overflow-x:hidden}
+.bl{position:fixed;border-radius:50%;filter:blur(70px);opacity:.65;z-index:0;animation:fl 14s ease-in-out infinite alternate}
+.b1{width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:#6db8ff}
+.b2{width:38vmax;height:38vmax;right:-10vmax;top:22vh;background:#ff8fc0;animation-delay:-5s}
+.b3{width:34vmax;height:34vmax;left:25vw;bottom:-14vmax;background:#8fd0ff;animation-delay:-9s}
+@keyframes fl{to{transform:translate(6vmax,-4vmax) scale(1.15)}}
+.w{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px;align-content:start;min-height:150vh}
+.g{position:relative;overflow:hidden;background:var(--gl);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--st);border-radius:26px;box-shadow:0 12px 40px rgba(20,40,90,.16),inset 0 1px 0 var(--st)}
+.g::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.5),transparent 62%);opacity:.75}
+.g>*{position:relative}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.lg{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.lg i{width:32px;height:32px;border-radius:10px;background:var(--ac);display:grid;place-items:center;color:#fff;font-style:normal;font-size:22px;line-height:1}
+#n{display:flex;gap:6px;padding:10px;overflow-x:auto}
+#n button{flex:1;min-width:84px;border:0;background:transparent;color:var(--mut);font:500 13px Inter,sans-serif;padding:8px 6px;border-radius:16px;cursor:pointer;transition:.25s}
+#n button b{display:block;width:26px;height:26px;margin:0 auto 2px;border-radius:50%;background:var(--gl);border:1px solid var(--st);line-height:24px;font-size:13px}
+#n .on{background:var(--gl);color:var(--ink);box-shadow:inset 0 0 0 1px var(--st)}
+#n .on b,#n .dn b{background:var(--ac);color:#fff;border-color:transparent}
+#n .dn b{background:var(--ok)}
+#p{padding:26px;min-height:380px;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.985)}}
+h2{margin:0 0 4px;font-size:26px;font-weight:600;letter-spacing:-.02em}
+p{color:var(--mut);margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.bt,.cp{border:1px solid var(--st);background:var(--gl);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);padding:10px 18px;border-radius:999px;font:500 15px Inter,sans-serif;cursor:pointer;transition:.2s}
+.bt:hover,.cp:hover{transform:translateY(-2px)}
+.pr,.cp.on{background:var(--ac);color:#fff;border-color:transparent}
+.cd{background:var(--gl);border:1px solid var(--st);border-radius:18px;padding:14px 16px;margin:8px 0;transition:.2s}
+.cd.on{box-shadow:0 0 0 2px var(--ac)}
+.cd b{font-weight:600}
+.tg{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:rgba(10,132,255,.16);color:var(--ok);margin-left:6px}
+.tg.w{background:rgba(255,61,139,.16);color:var(--bad)}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.in{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:14px;border:1px solid var(--st);background:var(--gl);color:var(--ink);font:inherit}
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.cl{grid-template-columns:1fr}h2{font-size:22px}#p{padding:18px}}
+.vd{height:230px;border-radius:20px;background:linear-gradient(160deg,rgba(10,132,255,.35),rgba(255,61,139,.28));display:grid;place-items:center;position:relative}
+.vd svg{width:130px;height:156px}
+.me{position:absolute;right:12px;bottom:12px;width:70px;height:70px;border-radius:16px;background:var(--gl);border:1px solid var(--st);display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.ms{max-height:170px;overflow:auto;display:grid;gap:6px;margin:8px 0}
+.m{padding:8px 12px;border-radius:16px;max-width:80%;background:var(--gl);border:1px solid var(--st)}
+.m.u{justify-self:end;background:var(--ac);color:#fff;border-color:transparent}
+.mt{height:12px;border-radius:9px;background:var(--gl);border:1px solid var(--st);overflow:hidden}
+.mt i{display:block;height:100%;background:linear-gradient(90deg,var(--bad),var(--ac));transition:width .8s}
+#ld{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:rgba(120,150,200,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .35s}
+#ld.h{opacity:0;pointer-events:none}
+.lc{width:min(360px,100%);padding:28px;text-align:center}
+.lc svg{width:110px;height:132px;animation:bob 1.3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
+.hb{width:100%;height:34px}
+.hb path{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-dasharray:220;animation:ek 1.4s linear infinite}
+@keyframes ek{from{stroke-dashoffset:220}to{stroke-dashoffset:-220}}
+#lm{font-weight:500;margin:6px 0 14px}
+.bar{height:8px;border-radius:9px;background:var(--gl);overflow:hidden;border:1px solid var(--st)}
+.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:9px}
+.sh{animation:sk .4s}
+@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ht{flex:1;text-align:center;font-size:14px;color:var(--mut)}.ht.w{color:var(--bad);animation:sk .4s}.dis,#n .lk{opacity:.45}
+.x{margin-left:8px;color:var(--bad);font-size:13px;cursor:pointer;text-decoration:underline}.h3{margin:16px 0 6px;font-size:16px}
+.cp span{margin-left:6px;opacity:.7}.ex{padding:26px}.cl3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.cl3{grid-template-columns:1fr}}
+.fl{position:fixed;left:0;right:0;bottom:0;height:100vh;z-index:0;pointer-events:none;transform:translateY(calc(100% + 40px));transition:transform .35s ease-out}
+.fl div{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,61,139,.55),rgba(10,132,255,.6))}
+.fl svg{position:absolute;top:-38px;left:0;width:200%;height:40px;animation:wv 6s linear infinite}
+@keyframes wv{to{transform:translateX(-50%)}}
+.pc{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;padding:8px 14px;border-radius:99px;font-size:13px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="doc" viewBox="0 0 100 120"><rect x="22" y="62" width="56" height="52" rx="18" fill="#fff" stroke="#9db4d6"/><path d="M50 66v46" stroke="#9db4d6"/><circle cx="50" cy="38" r="20" fill="#f2c6a0"/><path d="M30 34a20 20 0 0140 0c-8-8-32-8-40 0z" fill="#3a2a22"/><circle cx="43" cy="40" r="2.2" fill="#222"/><circle cx="57" cy="40" r="2.2" fill="#222"/><path d="M44 48q6 5 12 0" stroke="#222" fill="none" stroke-linecap="round"/><path d="M36 66q-4 24 14 24t14-24" stroke="#0a84ff" stroke-width="3" fill="none"/><circle cx="50" cy="92" r="4" fill="#0a84ff"/></symbol>
+<symbol id="nurse" viewBox="0 0 100 120"><rect x="22" y="62" width="56" height="52" rx="18" fill="#ffd1e0" stroke="#e79ab5"/><circle cx="50" cy="42" r="20" fill="#f6d2b3"/><path d="M30 32l4-18h32l4 18z" fill="#fff" stroke="#c9d6ea"/><path d="M47 17h6v12h-6zM44 20h12v6H44z" fill="#ff3d8b"/><circle cx="43" cy="44" r="2.2" fill="#222"/><circle cx="57" cy="44" r="2.2" fill="#222"/><path d="M44 52q6 5 12 0" stroke="#222" fill="none" stroke-linecap="round"/><rect x="60" y="76" width="22" height="28" rx="3" fill="#fff" stroke="#9db4d6"/><path d="M64 84h14M64 90h14M64 96h9" stroke="#9db4d6"/></symbol>
+<symbol id="ph" viewBox="0 0 100 120"><rect x="22" y="62" width="56" height="52" rx="18" fill="#dbeaff" stroke="#8fb8f5"/><circle cx="50" cy="40" r="20" fill="#e8bd98"/><path d="M30 36a20 20 0 0140 0c-6-6-34-6-40 0z" fill="#a9a9b3"/><circle cx="43" cy="42" r="6" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="57" cy="42" r="6" fill="none" stroke="#333" stroke-width="1.6"/><path d="M49 42h2" stroke="#333"/><path d="M44 52q6 5 12 0" stroke="#222" fill="none" stroke-linecap="round"/><g transform="rotate(-30 74 88)"><rect x="62" y="82" width="26" height="12" rx="6" fill="#fff" stroke="#c9d6ea"/><path d="M75 82h7a6 6 0 010 12h-7z" fill="#ff3d8b"/></g></symbol>
+</defs></svg>
+<div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div class="fl" id="fl"><svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q50 2 100 22T200 22T300 22T400 22V40H0z" fill="rgba(255,61,139,.55)"/></svg><div></div></div>
+<div id="ld"><div class="g lc"><svg id="lcs" viewBox="0 0 100 120"><use href="#doc"/></svg><svg class="hb" viewBox="0 0 200 34"><path d="M0 18h60l8-14 10 28 8-14h114"/></svg><div id="lm">Loading…</div><div class="bar"><i id="lb"></i></div></div></div>
+<div class="w">
+<header class="g hd"><div class="lg"><i>+</i>Medical Care</div><button class="bt" data-a="th">Light / dark</button></header>
+<nav class="g" id="n"></nav>
+<main class="g" id="p"></main>
+<div class="ft"><button class="bt" id="pv" data-a="pv">Back</button><span class="ht" id="ht"></span><button class="bt pr" id="nx" data-a="nx">Next step</button></div>
+<section class="g ex"><h2>Why families choose Medical Care</h2><div class="cl3"><div class="cd"><b>One safe place</b><br>Records, prescriptions and reminders for every member.</div><div class="cd"><b>Care without travel</b><br>Book a slot or talk to a doctor by video, audio or chat.</div><div class="cd"><b>Evidence you can check</b><br>Doctors share the verified studies behind their advice.</div></div></section>
+<footer style="text-align:center;color:var(--mut);font-size:13px;padding:8px 0 40px">Demo site. Not a substitute for professional medical advice.</footer>
+<div class="g pc">Care meter <b id="pc">0%</b></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),F=n=>"₹"+Number(n).toLocaleString("en-IN"),rd=a=>a[Math.random()*a.length|0],E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),L=s=>s.trim().replace(/\b\w/g,c=>c.toUpperCase());
+const D=[[101,"Dr. Anita Rao","Cardiology","City Care Hospital",800],[102,"Dr. Suresh Nair","Pediatrics","Sunrise Hospital",500],[103,"Dr. Meena Iyer","Dermatology","Green Cross Clinic",600],[105,"Dr. Kavita Shah","General","City Care Hospital",400]];
+const MF={IN:1,VIDEO:.8,CHAT:.5},ML={IN:"In person",VIDEO:"Video",CHAT:"Chat"};
+const S={step:0,sel:-1,spec:"All",doc:null,mode:"VIDEO",appt:null,pm:"UPI",otp:null,txn:null,err:"",cover:100000,claimed:false,notes:[],msgs:[],ended:false,f:{},fam:[],sl:{101:3,102:2,103:4,105:5}};
+const note=t=>S.notes.unshift(new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" · "+t);
+const mem=()=>S.fam[S.sel],dc=()=>D.find(d=>d[0]==S.doc);
+const fee=()=>{let f=dc()[4]*MF[S.mode],a=mem().a;if(a<5)f*=.5;else if(a>=60)f*=.7;return Math.round(f*100)/100};
+const lu=n=>[...n].reverse().reduce((s,c,i)=>{c=+c;if(i%2){c*=2;if(c>9)c-=9}return s+c},0)%10==0;
+const chips=(arr,cur,act)=>arr.map(([v,l])=>`<button class="cp ${v==cur?"on":""}" data-a="${act}" data-v="${v}">${l}</button>`).join("");
+const mc=()=>chips(S.fam.map((x,i)=>[i,E(x.n)]),S.sel,"sel");
+const inp=(k,ph,x="")=>`<input class="in" data-k="${k}" placeholder="${ph}" value="${E(S.f[k]??"")}" ${x}>`;
+const sl=(k,a)=>`<select class="in" data-k="${k}">${a.map(o=>`<option ${S.f[k]==o?"selected":""}>${o}</option>`).join("")}</select>`;
+const ee=()=>S.err?`<p style="color:var(--bad);margin:8px 0 0">${S.err}</p>`:"";
+const done=[()=>!!mem(),()=>{const m=mem();return !!m&&m.rec.length+m.rx.length>0},()=>S.doc!=null,()=>!!S.appt,()=>S.ended,()=>!!S.txn,()=>S.claimed];
+const can=i=>done.slice(0,i).every(f=>f());
+const steps=[
+{t:"Family",m:"Creating secure family profiles…",c:"nurse",h:"Add a family member and select them to continue.",v:()=>{const m=mem();return`<h2>One account, every family member</h2><p>Add the people you care for. Remove anyone at any time.</p>
+<div class="row">${S.fam.map((x,i)=>`<button class="cp ${i==S.sel?"on":""}" data-a="sel" data-v="${i}">${E(x.n)} <span data-a="rm" data-v="${i}">×</span></button>`).join("")||"<span>No members yet. Add the first one below.</span>"}</div>
+${m?`<div class="cd on"><b>${E(m.n)}</b><span class="tg">${E(m.r)}</span><br>${m.a} years · Blood group ${m.b}${m.a<5?'<span class="tg">Child concession 50%</span>':m.a>=60?'<span class="tg">Senior concession 30%</span>':""}</div>`:""}
+<div class="cl">${inp("fn","Name")}${inp("fa","Age","type=number min=0 max=119")}${inp("fr","Relation, e.g. Mother")}${sl("fb",["A+","A-","B+","B-","AB+","AB-","O+","O-"])}</div>
+<div class="row"><button class="bt pr" data-a="add">+ Add member</button></div>${ee()}`}},
+{t:"Records",m:"Filing records & prescriptions…",c:"ph",h:"Add at least one record or prescription for the selected member.",v:()=>{const m=mem();return`<h2>Records and prescriptions</h2><p>${E(m.n)}’s health folder. Add or remove anything.</p>
+<div class="row">${mc()}</div>
+${m.rec.map((r,i)=>`<div class="cd">${E(r)} <span class="x" data-a="rr" data-v="${i}">remove</span></div>`).join("")}
+${m.rx.map((r,i)=>`<div class="cd"><b>${E(r.m)}</b>: ${r.d} a day · ${r.l} days left${r.l<=2?'<span class="tg w">REFILL SOON</span>':""} <span class="x" data-a="xr" data-v="${i}">remove</span></div>`).join("")}
+<h3 class="h3">Add a record</h3><div class="cl">${sl("rt",["LAB","SCAN","VACCINE","REPORT"])}${inp("rn","Details, e.g. Blood sugar report")}</div><div class="row"><button class="bt" data-a="rec">+ Add record</button></div>
+<h3 class="h3">Add a prescription</h3><div class="cl">${inp("xm","Medicine")}${inp("xd","Doses a day (1-3)","type=number min=1 max=3")}${inp("xn","Days (1-90)","type=number min=1 max=90")}</div><div class="row"><button class="bt" data-a="rx">+ Add prescription</button></div>${ee()}`}},
+{t:"Doctors",m:"Searching nearby hospitals…",c:"doc",h:"Pick a doctor to continue.",v:()=>{const sp=["All",...new Set(D.map(d=>d[2]))];return`<h2>Find the right doctor nearby</h2><p>Filter by specialty, then tap a doctor to select them.</p>
+<div class="row">${chips(sp.map(s=>[s,s]),S.spec,"sp")}</div>
+${D.filter(d=>S.spec=="All"||d[2]==S.spec).map(d=>`<div class="cd ${d[0]==S.doc?"on":""}" data-a="dc" data-v="${d[0]}" style="cursor:pointer"><b>${d[1]}</b> <span class="tg">${d[2]}</span>${d[0]==S.doc?'<span class="tg">Selected</span>':""}<br>${d[3]} · ${F(d[4])} · ${S.sl[d[0]]} slots free</div>`).join("")}`}},
+{t:"Book",m:"Checking live doctor slots…",c:"nurse",h:"Confirm your booking to continue.",v:()=>{const a=S.appt;return`<h2>Book in a few taps</h2><p>${dc()[1]} for ${E(mem().n)}. The fee follows the mode and any concession.</p>
+<div class="row">${chips(Object.keys(ML).map(k=>[k,ML[k]]),S.mode,"md")}</div><div class="row">${mc()}</div>
+<div class="cd">Fee: <b>${F(fee())}</b></div>
+${a?`<div class="cd on"><b>Appointment ${a.id}</b><span class="tg ${a.st=="CONFIRMED"?"":"w"}">${a.st}</span><br>${a.d} · ${E(a.n)} · ${ML[a.mode]} · ${F(a.fee)}</div>`:`<button class="bt pr" data-a="bk">Confirm booking</button>`}`}},
+{t:"Consult",m:"Connecting you with your doctor…",c:"doc",h:"End the consultation to continue.",v:()=>`<h2>Virtual consultation</h2><p>One-on-one with ${dc()[1]}. Share records only for this visit.</p>
+<div class="vd"><svg viewBox="0 0 100 120"><use href="#doc"/></svg><div class="me">You</div></div>
+<div class="ms">${S.msgs.map(m=>`<div class="m ${m[0]}">${E(m[1])}</div>`).join("")||'<div class="m">Say hello to start the chat.</div>'}</div>
+${S.ended?'<div class="cd on"><b>Visit summary saved</b><br>E-prescription issued: Paracetamol, 2 doses a day for 5 days.</div>':`<div class="row">${inp("ci","Type a message…",'style="flex:1"')}<button class="bt pr" data-a="sd">Send</button></div><div class="row"><button class="bt" data-a="sr">Share records</button><button class="bt" data-a="en">End call</button></div>`}`},
+{t:"Pay",m:"Verifying payment, two steps…",c:"ph",h:"Complete the payment to continue.",v:()=>{const p=S.pm;
+const fl=p=="UPI"?inp("up","UPI ID, e.g. name@bank"):p=="CARD"?`${inp("cn","Card number",'inputmode=numeric maxlength=19')}${inp("cm","Name on card")}${inp("ce","Expiry MM/YY","maxlength=5")}${inp("cv","CVV","type=password inputmode=numeric maxlength=3")}`:`${sl("nb",["SBI","HDFC","ICICI","Axis","Kotak"])}${inp("ni","Customer ID")}${inp("np","Password","type=password")}`;
+return`<h2>Pay securely</h2><p>Payments above ${F(5000)} need a one-time code. Demo only: nothing leaves this page, so never type real card or bank details. Demo card: 4242 4242 4242 4242.</p>
+<div class="row">${chips([["UPI","UPI"],["CARD","Card"],["NET","Net banking"]],p,"pm")}</div>
+<div class="cl">${inp("am","Amount","type=number")}</div><div class="cl" style="margin-top:12px">${fl}</div>
+${S.otp?`<div class="cd" style="margin-top:12px">Code sent to your phone: <b>${S.otp}</b></div>${inp("ot","Enter the 4 digit code")}`:""}${ee()}
+${S.txn?`<div class="cd on"><b>Paid</b> · ${S.txn}</div>`:`<div class="row"><button class="bt pr" data-a="py">Pay now</button></div>`}`}},
+{t:"Cover",m:"Syncing insurance & reminders…",c:"nurse",h:"Make a claim to finish.",v:()=>`<h2>Insurance and alerts</h2><p>Claim within your family cover. Every action is logged below.</p>
+<div class="cd">Cover left <b>${F(S.cover)}</b> of ${F(100000)}<div class="mt" style="margin-top:8px"><i style="width:${S.cover/1000}%"></i></div></div>
+<div class="row">${inp("cl","Claim amount","type=number")}<button class="bt pr" data-a="clm">Claim</button></div>${ee()}
+<h3 class="h3">Notifications</h3>${S.notes.slice(0,5).map(n=>`<div class="cd">${E(n)}</div>`).join("")||'<div class="cd">Nothing yet. Book or claim to see alerts.</div>'}`}
+];
+const bad=m=>{S.err=m;R()},nag=()=>{const h=$("#ht");h.className="ht";h.offsetWidth;h.className="ht w"};
+const A={
+th(){const d=document.documentElement,c=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=c=="dark"?"light":"dark"},
+go(i){i=+i;if(i==S.step)return;if(i>S.step&&!can(i))return nag();const s=steps[i];S.err="";load(s.m,s.c,()=>{S.step=i;if(i==5&&S.f.am==null)S.f.am=String(S.appt.fee);R()},1100)},
+pv(){S.step>0&&A.go(S.step-1)},nx(){if(!done[S.step]()||S.step==6)return nag();A.go(S.step+1)},
+sel(v){S.sel=+v;S.err="";R()},
+add(){const n=(S.f.fn||"").trim(),a=Number(S.f.fa),r=(S.f.fr||"").trim()||"Member";
+if(!/^[A-Za-z ]{2,30}$/.test(n))return bad("Enter a name using letters only.");
+if(S.f.fa==null||S.f.fa===""||!Number.isInteger(a)||a<0||a>119)return bad("Enter an age from 0 to 119.");
+S.fam.push({n:L(n),a,r:L(r),b:S.f.fb||"A+",rec:[],rx:[]});S.sel=S.fam.length-1;["fn","fa","fr"].forEach(k=>delete S.f[k]);S.err="";note(L(n)+" added to the family");R()},
+rm(v){const m=S.fam.splice(+v,1)[0];S.sel=Math.min(S.sel,S.fam.length-1);note(m.n+" removed");R()},
+rec(){const t=(S.f.rn||"").trim();if(!t)return bad("Enter the record details.");mem().rec.push(t+" · "+(S.f.rt||"LAB"));delete S.f.rn;S.err="";R()},
+rx(){const n=(S.f.xm||"").trim(),d=Number(S.f.xd),l=Number(S.f.xn);if(n.length<2)return bad("Enter the medicine name.");
+if(!(d>=1&&d<=3&&Number.isInteger(d))||!(l>=1&&l<=90&&Number.isInteger(l)))return bad("Doses must be 1 to 3 a day and days 1 to 90.");
+mem().rx.push({m:L(n),d,l});["xm","xd","xn"].forEach(k=>delete S.f[k]);S.err="";R()},
+rr(v){mem().rec.splice(+v,1);R()},xr(v){mem().rx.splice(+v,1);R()},
+sp(v){S.spec=v;R()},dc(v){S.doc=+v;R()},md(v){S.mode=v;R()},
+bk(){const k=S.sl[S.doc]>0;if(k)S.sl[S.doc]--;S.appt={id:String(1e7+Math.random()*9e7|0),st:k?"CONFIRMED":"WL/1",fee:fee(),d:dc()[1],n:mem().n,mode:S.mode};note("Appointment "+S.appt.id+" is "+S.appt.st);R()},
+sd(){const t=(S.f.ci||"").trim();if(!t)return;S.msgs.push(["u",t]);delete S.f.ci;R();setTimeout(()=>{S.msgs.push(["",rd(["I can see your reports. Thanks for sharing.","Any allergies I should know about?","Let’s start with a short course and review in 5 days."])]);R()},900)},
+sr(){S.msgs.push(["u","Shared: "+mem().rec.length+" record(s)"]);R()},
+en(){S.ended=true;note("Consultation finished, e-prescription issued");R()},
+pm(v){S.pm=v;S.err="";R()},
+py(){const a=Number(S.f.am),p=S.pm,f=S.f;if(!(a>0))return bad("Enter an amount above zero.");
+if(p=="UPI"&&!/^[\w.\-]{2,}@[a-z]{2,}$/i.test((f.up||"").trim()))return bad("Enter a valid UPI ID like name@bank.");
+if(p=="CARD"){const n=(f.cn||"").replace(/\D/g,""),e=(f.ce||"").match(/^(0[1-9]|1[0-2])\/(\d\d)$/);
+if(n.length!=16||!lu(n))return bad("Card number looks wrong. Try the demo card 4242 4242 4242 4242.");
+if(!/^[A-Za-z ]{2,}$/.test((f.cm||"").trim()))return bad("Enter the name on the card.");
+if(!e||new Date(2000+ +e[2],+e[1],1)<=new Date())return bad("Enter a valid, unexpired date as MM/YY.");
+if(!/^\d{3}$/.test(f.cv||""))return bad("CVV must be 3 digits.")}
+if(p=="NET"&&((f.ni||"").trim().length<4||(f.np||"").length<4))return bad("Enter your customer ID and password (4 or more characters).");
+if(a>5000){if(!S.otp){S.otp=String(1e3+Math.random()*9e3|0);S.err="";return R()}if((f.ot||"")!==S.otp){S.otp=null;delete f.ot;return bad("Code didn’t match. Press Pay now for a new code.")}}
+S.otp=null;S.err="";["cn","cv","np","ot"].forEach(k=>delete f[k]);S.txn="TXN"+(1e5+Math.random()*9e5|0);note("Payment of "+F(a)+" by "+({UPI:"UPI",CARD:"card",NET:"net banking"})[p]+" done");R()},
+clm(){const a=Number(S.f.cl);if(!(a>0))return bad("Enter a claim amount above zero.");const ok=Math.min(a,S.cover);S.cover-=ok;S.claimed=true;S.err="";delete S.f.cl;note("Claim of "+F(a)+" "+(ok==a?"APPROVED":ok>0?"PARTIAL":"REJECTED")+", approved "+F(ok));R()}
+};
+function R(){for(let j=0;j<S.step;j++)if(!done[j]()){S.step=j;break}
+const p=$("#p");p.style.animation="none";p.offsetWidth;p.style.animation="";p.innerHTML=steps[S.step].v();
+$("#n").innerHTML=steps.map((s,i)=>`<button class="${i==S.step?"on":i<S.step?"dn":""} ${i>S.step&&!can(i)?"lk":""}" data-a="go" data-v="${i}"><b>${i<S.step?"✓":i+1}</b>${s.t}</button>`).join("");
+const d=done[S.step]();$("#ht").className="ht";$("#ht").textContent=d?(S.step==6?"All set. Thank you for using Medical Care.":"Step complete. You can continue."):steps[S.step].h;
+$("#nx").textContent=S.step==6?"Done":"Next step";$("#nx").classList.toggle("dis",!d||S.step==6);$("#pv").classList.toggle("dis",S.step==0)}
+let tm;function load(msg,c,cb,ms){const l=$("#ld"),b=$("#lb");clearTimeout(tm);$("#lcs").innerHTML=`<use href="#${c}"/>`;$("#lm").textContent=msg;l.classList.remove("h");b.style.transition="none";b.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=`width ${ms}ms linear`;b.style.width="100%"}));
+tm=setTimeout(()=>{cb();l.classList.add("h")},ms)}
+function fl(){const h=document.documentElement,m=h.scrollHeight-innerHeight,p=m>0?Math.min(1,scrollY/m):0;$("#fl").style.transform=`translateY(calc(${(1-p)*100}% + ${(1-p)*40}px))`;$("#pc").textContent=Math.round(p*100)+"%"}
+addEventListener("scroll",fl,{passive:true});addEventListener("resize",fl);
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&&A[t.dataset.a])A[t.dataset.a](t.dataset.v)});
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(k)S.f[k]=e.target.value});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.dataset.k=="ci")A.sd()});
+document.addEventListener("pointermove",e=>document.querySelectorAll(".g").forEach(g=>{const r=g.getBoundingClientRect();g.style.setProperty("--mx",e.clientX-r.left+"px");g.style.setProperty("--my",e.clientY-r.top+"px")}));
+load("Warming up your family’s health space…","doc",R,2200);fl();
+</script>
+</body>
+</html>
