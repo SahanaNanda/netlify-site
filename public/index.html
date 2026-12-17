@@ -79,6 +79,12 @@ p{color:var(--mut);margin:0 0 16px}
 .fl svg{position:absolute;top:-38px;left:0;width:200%;height:40px;animation:wv 6s linear infinite}
 @keyframes wv{to{transform:translateX(-50%)}}
 .pc{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;padding:8px 14px;border-radius:99px;font-size:13px}
+.tm{position:fixed;inset:0;z-index:11;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,var(--a),var(--b));transition:opacity .6s}.tm.h{opacity:0;pointer-events:none}
+.tc{padding:34px 28px;text-align:center;width:min(440px,100%)}.tc small{color:var(--mut);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.tc h1{margin:10px 0 18px;font-size:30px;font-weight:600;letter-spacing:-.02em}
+.tn{font-size:22px;font-weight:600;background:linear-gradient(90deg,var(--ac),var(--bad));-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0}
+.nw{margin-top:16px;padding:10px 14px;border-radius:16px;background:var(--gl);border:1px solid var(--st);font-size:13px;color:var(--mut);text-align:left}
+.nw b{color:var(--ac);display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.ms{max-height:260px}
 </style>
 </head>
 <body>
@@ -88,21 +94,22 @@ p{color:var(--mut);margin:0 0 16px}
 <symbol id="ph" viewBox="0 0 100 120"><rect x="22" y="62" width="56" height="52" rx="18" fill="#dbeaff" stroke="#8fb8f5"/><circle cx="50" cy="40" r="20" fill="#e8bd98"/><path d="M30 36a20 20 0 0140 0c-6-6-34-6-40 0z" fill="#a9a9b3"/><circle cx="43" cy="42" r="6" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="57" cy="42" r="6" fill="none" stroke="#333" stroke-width="1.6"/><path d="M49 42h2" stroke="#333"/><path d="M44 52q6 5 12 0" stroke="#222" fill="none" stroke-linecap="round"/><g transform="rotate(-30 74 88)"><rect x="62" y="82" width="26" height="12" rx="6" fill="#fff" stroke="#c9d6ea"/><path d="M75 82h7a6 6 0 010 12h-7z" fill="#ff3d8b"/></g></symbol>
 </defs></svg>
 <div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div class="fl" id="fl"><svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q50 2 100 22T200 22T300 22T400 22V40H0z" fill="rgba(255,61,139,.55)"/></svg><div></div></div>
-<div id="ld"><div class="g lc"><svg id="lcs" viewBox="0 0 100 120"><use href="#doc"/></svg><svg class="hb" viewBox="0 0 200 34"><path d="M0 18h60l8-14 10 28 8-14h114"/></svg><div id="lm">Loading…</div><div class="bar"><i id="lb"></i></div></div></div>
+<div class="tm" id="tm"><div class="g tc"><svg viewBox="0 0 100 120" style="width:84px;height:100px" aria-hidden="true"><use href="#doc"/></svg><small>A project by</small><h1>Medical Care</h1><div class="tn">NK Sahana</div><div class="tn">N Manjunath</div></div></div>
+<div id="ld"><div class="g lc"><svg id="lcs" viewBox="0 0 100 120"><use href="#doc"/></svg><svg class="hb" viewBox="0 0 200 34"><path d="M0 18h60l8-14 10 28 8-14h114"/></svg><div id="lm">Loading…</div><div class="bar"><i id="lb"></i></div><div class="nw"><b>Health fact</b><span id="nw"></span></div></div></div>
 <div class="w">
 <header class="g hd"><div class="lg"><i>+</i>Medical Care</div><button class="bt" data-a="th">Light / dark</button></header>
 <nav class="g" id="n"></nav>
 <main class="g" id="p"></main>
 <div class="ft"><button class="bt" id="pv" data-a="pv">Back</button><span class="ht" id="ht"></span><button class="bt pr" id="nx" data-a="nx">Next step</button></div>
 <section class="g ex"><h2>Why families choose Medical Care</h2><div class="cl3"><div class="cd"><b>One safe place</b><br>Records, prescriptions and reminders for every member.</div><div class="cd"><b>Care without travel</b><br>Book a slot or talk to a doctor by video, audio or chat.</div><div class="cd"><b>Evidence you can check</b><br>Doctors share the verified studies behind their advice.</div></div></section>
-<footer style="text-align:center;color:var(--mut);font-size:13px;padding:8px 0 40px">Demo site. Not a substitute for professional medical advice.</footer>
+<footer style="text-align:center;color:var(--mut);font-size:13px;padding:8px 0 40px">Team: NK Sahana and N Manjunath · Demo site. Not a substitute for professional medical advice.</footer>
 <div class="g pc">Care meter <b id="pc">0%</b></div>
 </div>
 <script>
 const $=s=>document.querySelector(s),F=n=>"₹"+Number(n).toLocaleString("en-IN"),rd=a=>a[Math.random()*a.length|0],E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),L=s=>s.trim().replace(/\b\w/g,c=>c.toUpperCase());
 const D=[[101,"Dr. Anita Rao","Cardiology","City Care Hospital",800],[102,"Dr. Suresh Nair","Pediatrics","Sunrise Hospital",500],[103,"Dr. Meena Iyer","Dermatology","Green Cross Clinic",600],[105,"Dr. Kavita Shah","General","City Care Hospital",400]];
 const MF={IN:1,VIDEO:.8,CHAT:.5},ML={IN:"In person",VIDEO:"Video",CHAT:"Chat"};
-const S={step:0,sel:-1,spec:"All",doc:null,mode:"VIDEO",appt:null,pm:"UPI",otp:null,txn:null,err:"",cover:100000,claimed:false,notes:[],msgs:[],ended:false,f:{},fam:[],sl:{101:3,102:2,103:4,105:5}};
+const S={step:0,sel:-1,spec:"All",doc:null,mode:"VIDEO",appt:null,pm:"UPI",otp:null,txn:null,err:"",cover:100000,claimed:false,notes:[],msgs:[],ctx:null,ended:false,f:{},fam:[],sl:{101:3,102:2,103:4,105:5}};
 const note=t=>S.notes.unshift(new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" · "+t);
 const mem=()=>S.fam[S.sel],dc=()=>D.find(d=>d[0]==S.doc);
 const fee=()=>{let f=dc()[4]*MF[S.mode],a=mem().a;if(a<5)f*=.5;else if(a>=60)f*=.7;return Math.round(f*100)/100};
@@ -113,7 +120,34 @@ const inp=(k,ph,x="")=>`<input class="in" data-k="${k}" placeholder="${ph}" valu
 const sl=(k,a)=>`<select class="in" data-k="${k}">${a.map(o=>`<option ${S.f[k]==o?"selected":""}>${o}</option>`).join("")}</select>`;
 const ee=()=>S.err?`<p style="color:var(--bad);margin:8px 0 0">${S.err}</p>`:"";
 const done=[()=>!!mem(),()=>{const m=mem();return !!m&&m.rec.length+m.rx.length>0},()=>S.doc!=null,()=>!!S.appt,()=>S.ended,()=>!!S.txn,()=>S.claimed];
-const can=i=>done.slice(0,i).every(f=>f());
+const on=i=>i!=4||(S.appt?S.appt.mode:S.mode)!="IN",can=i=>done.slice(0,i).every((f,j)=>!on(j)||f());
+const C=(k,w,c,d,r,x,t)=>({k:k.split(","),what:w,cause:c,damage:d,repair:r,rx:x,care:t});
+const KB={
+Dermatology:{g:"skin conditions, their causes, damage, repair and treatment",ep:"gentle cleanser, SPF 30+ sunscreen and the topical treatment we discussed; review in 2 weeks.",c:{
+Acne:C("acne,pimple,zit,breakout","Clogged pores with oil and dead skin, often with inflamed pimples on the face, chest or back.","Excess oil, clogged pores, bacteria and hormones. Stress, some cosmetics and sugary diets can worsen it.","Picking or deep, inflamed acne can leave pitted scars and dark marks.","Dark marks fade over months with sunscreen and retinoids. Scars may need peels, microneedling or laser.","Doctors often use adapalene or benzoyl peroxide, topical or oral antibiotics, and isotretinoin for severe cases.","Wash twice a day, use non-comedogenic products, never pick, and wear sunscreen."),
+Eczema:C("eczema,dermatitis,itchy,dry skin","Dry, itchy, inflamed patches that flare up and settle.","A weak skin barrier plus triggers such as soaps, dust, sweat, stress or family history.","Scratching thickens skin, can cause infection and leaves dark patches.","Thick moisturisers, short lukewarm baths and avoiding triggers let the barrier heal.","Moisturisers, mild steroid creams, calcineurin inhibitors and night-time antihistamines, as advised.","Moisturise right after bathing, wear cotton, keep nails short, avoid harsh soaps."),
+Psoriasis:C("psoria,scaly,plaque","Red, thick, scaly patches, often on elbows, knees and scalp.","An overactive immune system speeds up skin renewal. Stress, infections and some drugs trigger flares.","It can affect nails and joints (psoriatic arthritis) and leave lasting colour changes.","Patches clear with treatment, and colour evens out over weeks to months.","Vitamin D creams, steroid creams, light therapy, and tablets or injections for severe disease.","Moisturise, manage stress, avoid smoking and heavy alcohol, and don’t scratch plaques."),
+"Fungal infection":C("fung,ringworm,tinea,athlete","Itchy, red, ring-shaped patches, common in warm, sweaty folds.","Fungi grow on warm, moist skin and spread through towels, shared clothes or damp shoes.","Untreated, it spreads, returns and can leave dark patches or a bacterial infection.","Skin heals once the fungus is cleared. Keep treating for two weeks after it looks better.","Antifungal creams such as clotrimazole, or tablets for widespread cases.","Keep skin dry, don’t share towels, and wash clothes in hot water."),
+"Sun damage":C("sun,tan,pigment,dark spot,burn,melasma","Tanning, sunburn, dark patches and early ageing caused by UV light.","UV exposure, hormones, some medicines and skin inflammation.","Repeated burns raise skin cancer risk and cause wrinkles and dark spots.","Daily SPF 30+, vitamin C, niacinamide and retinoids fade marks. Peels or laser help stubborn ones.","Depigmenting creams or retinoids may be prescribed. Any changing mole needs an in-person skin check.","Sunscreen every morning, hats, midday shade, and reapply every 2 hours outdoors.")}},
+Cardiology:{g:"blood pressure, cholesterol and heart rhythm",ep:"home BP log, low-salt plan and review in 2 weeks; medicine decided after tests.",c:{
+"High blood pressure":C("blood pressure,bp,hypertension","Pressure on artery walls stays too high, often with no symptoms.","Salt-heavy diet, weight, inactivity, stress, alcohol, kidney problems or family history.","Over years it harms the heart, brain, kidneys and eyes and raises stroke risk.","Steady treatment, less salt, weight loss and exercise bring it down and protect organs.","ACE inhibitors, ARBs, calcium-channel blockers or diuretics, chosen from your readings.","Check BP at home, keep salt under 5 g a day, walk 30 minutes, limit alcohol, don’t smoke."),
+Cholesterol:C("cholesterol,lipid,statin,ldl","Fats in the blood that can build plaque inside arteries.","Saturated fat, inactivity, weight, genetics and diabetes.","Plaque narrows arteries and can cause a heart attack or stroke.","Diet, exercise and medicines lower LDL, slowing plaque and cutting risk.","Statins are most common. Ezetimibe is another option after a lipid test.","More fibre, nuts and fish, fewer fried foods, and a lipid test every year."),
+Palpitations:C("palpitation,heartbeat,racing,irregular,flutter","Feeling the heart skip, race or pound.","Caffeine, anxiety, fever, thyroid problems, anaemia or rhythm problems such as AF.","Most are harmless, but untreated atrial fibrillation raises stroke risk.","Treating the trigger or rhythm problem usually settles it.","Beta-blockers or rhythm medicines, sometimes blood thinners, after an ECG.","Cut caffeine, sleep well, note when it happens, and get an ECG if it keeps returning.")}},
+Pediatrics:{g:"fever, coughs and colds, vaccines and growth",ep:"fluids, rest and weight-based paracetamol if needed; review in 3 days.",c:{
+Fever:C("fever,temperature","A temperature above 38 °C, usually a sign the body is fighting infection.","Mostly viral infections. Bacterial infections, teething reactions and vaccines can also cause it.","Most fevers are harmless, but very high or long ones can dehydrate a child or cause fits.","Rest, fluids and light clothing help while the infection clears.","Paracetamol in a weight-based dose. Never give aspirin to children. Your doctor sets the dose.","Offer fluids, check temperature every 4 hours, and see a doctor for babies under 3 months or fever beyond 3 days."),
+"Cough and cold":C("cough,cold,runny,sneez,flu","A runny nose, cough and sore throat from a viral infection.","Common viruses that spread through droplets and touch.","Most pass in a week, but coughs can lead to a chest or ear infection.","Fluids, steam, saline drops and rest usually let it settle.","Antibiotics don’t work on viruses. Doctors may advise saline drops, or honey for children over 1 year.","Wash hands, keep the child home while unwell, and watch for fast breathing."),
+"Vaccines and growth":C("vaccin,growth,weight,nutrition,immun","Vaccines teach the immune system to fight serious diseases before they strike.","Missed doses leave gaps in protection. Poor nutrition can slow growth.","Skipped vaccines risk measles, polio and other serious illness. Under-nutrition can delay growth.","Catch-up vaccine schedules and balanced meals help children get back on track.","Doctors may prescribe iron, vitamin D or catch-up vaccines after a check.","Keep the vaccine card updated, track height and weight, and give varied home-cooked meals.")}},
+General:{g:"everyday illness, diabetes and stomach problems",ep:"rest, fluids and routine tests; medicine only if the doctor confirms it.",c:{
+"Cold and flu":C("cold,flu,cough,throat,fever","Viral infections with a blocked nose, sore throat, cough, body ache and sometimes fever.","Viruses that spread through droplets, shared surfaces and close contact.","Usually mild, but can worsen asthma or lead to a chest infection.","Rest, fluids, warm drinks and sleep help recovery in about a week.","Paracetamol for fever and aches. Antibiotics are not used for viruses.","Wash hands, rest, and see a doctor if fever lasts over 3 days or breathing is hard."),
+Diabetes:C("diabetes,sugar,glucose,insulin","Blood sugar stays high because the body can’t use insulin well.","Genetics, weight, inactivity and diet. Type 1 is autoimmune.","Long-term high sugar harms eyes, kidneys, nerves and the heart.","Good control stops damage from progressing and can sometimes reverse early type 2.","Metformin and other tablets, or insulin, chosen after tests such as HbA1c.","Walk daily, cut sugary drinks, eat more fibre, and check sugar and feet regularly."),
+Acidity:C("acid,stomach,gas,heartburn,reflux","Burning in the chest or upper stomach, often after meals.","Spicy or oily food, late meals, stress, smoking, alcohol or too much caffeine.","Long-term reflux can inflame the food pipe and cause ulcers.","Meal changes and acid-reducing medicines let the lining heal.","Antacids, H2 blockers or proton-pump inhibitors, for a set period.","Eat smaller meals, avoid lying down for 2 hours after eating, and limit spicy food.")}}};
+function reply(t){const kb=KB[dc()[2]],q=t.toLowerCase();
+if(/emergency|chest pain|can.?t breathe|faint|unconscious|heavy bleeding|seizure/.test(q))return"This sounds urgent. Please call your local emergency number or go to the nearest hospital now. Don’t wait for this chat.";
+let c=Object.keys(kb.c).find(n=>kb.c[n].k.some(w=>q.includes(w)));if(c)S.ctx=c;else c=S.ctx;if(c&&!kb.c[c])c=null;
+if(!c)return`I can help with ${Object.keys(kb.c).join(", ")}. Tap a topic below or ask about its causes, damage, repair or medicines.`;
+const d=kb.c[c],it=[["cause",/cause|why|reason|trigger/],["damage",/damage|scar|harm|risk|complicat|permanent/],["repair",/repair|heal|fix|treat|cure|recover|remedy|get rid/],["rx",/medic|prescri|cream|tablet|drug|dose|pill|ointment|syrup/],["care",/prevent|avoid|care|tip|diet|routine|habit/]].find(([k,r])=>r.test(q));
+return it?`${c}: ${d[it[0]]}${it[0]=="rx"?" Your doctor confirms the exact medicine and dose.":""}`:`${c}: ${d.what} ${d.cause}`}
+const FX=["Adults should aim for at least 150 minutes of moderate activity a week (WHO guidance).","High blood pressure often has no symptoms, so regular checks matter.","Sunscreen of SPF 30 or higher, reapplied every two hours outdoors, helps protect skin from UV damage.","Most adults need 7 to 9 hours of sleep a night.","Washing hands with soap for 20 seconds helps stop infections spreading.","Vaccines train your immune system to recognise germs before they cause illness.","Antibiotics don’t work against viruses such as colds and flu.","Eating less salt is one of the simplest ways to help lower blood pressure.","Knowing your family’s medical history helps doctors spot risks early.","Drinking enough water supports digestion, mood and kidney health."];
 const steps=[
 {t:"Family",m:"Creating secure family profiles…",c:"nurse",h:"Add a family member and select them to continue.",v:()=>{const m=mem();return`<h2>One account, every family member</h2><p>Add the people you care for. Remove anyone at any time.</p>
 <div class="row">${S.fam.map((x,i)=>`<button class="cp ${i==S.sel?"on":""}" data-a="sel" data-v="${i}">${E(x.n)} <span data-a="rm" data-v="${i}">×</span></button>`).join("")||"<span>No members yet. Add the first one below.</span>"}</div>
@@ -131,12 +165,14 @@ ${m.rx.map((r,i)=>`<div class="cd"><b>${E(r.m)}</b>: ${r.d} a day · ${r.l} days
 ${D.filter(d=>S.spec=="All"||d[2]==S.spec).map(d=>`<div class="cd ${d[0]==S.doc?"on":""}" data-a="dc" data-v="${d[0]}" style="cursor:pointer"><b>${d[1]}</b> <span class="tg">${d[2]}</span>${d[0]==S.doc?'<span class="tg">Selected</span>':""}<br>${d[3]} · ${F(d[4])} · ${S.sl[d[0]]} slots free</div>`).join("")}`}},
 {t:"Book",m:"Checking live doctor slots…",c:"nurse",h:"Confirm your booking to continue.",v:()=>{const a=S.appt;return`<h2>Book in a few taps</h2><p>${dc()[1]} for ${E(mem().n)}. The fee follows the mode and any concession.</p>
 <div class="row">${chips(Object.keys(ML).map(k=>[k,ML[k]]),S.mode,"md")}</div><div class="row">${mc()}</div>
-<div class="cd">Fee: <b>${F(fee())}</b></div>
+<div class="cd">Fee: <b>${F(fee())}</b></div><p style="margin:10px 0 0">${(a?a.mode:S.mode)=="IN"?"In-person visit selected: the virtual consultation step is skipped.":"Video and chat visits include a virtual consultation step."}</p>
 ${a?`<div class="cd on"><b>Appointment ${a.id}</b><span class="tg ${a.st=="CONFIRMED"?"":"w"}">${a.st}</span><br>${a.d} · ${E(a.n)} · ${ML[a.mode]} · ${F(a.fee)}</div>`:`<button class="bt pr" data-a="bk">Confirm booking</button>`}`}},
-{t:"Consult",m:"Connecting you with your doctor…",c:"doc",h:"End the consultation to continue.",v:()=>`<h2>Virtual consultation</h2><p>One-on-one with ${dc()[1]}. Share records only for this visit.</p>
-<div class="vd"><svg viewBox="0 0 100 120"><use href="#doc"/></svg><div class="me">You</div></div>
-<div class="ms">${S.msgs.map(m=>`<div class="m ${m[0]}">${E(m[1])}</div>`).join("")||'<div class="m">Say hello to start the chat.</div>'}</div>
-${S.ended?'<div class="cd on"><b>Visit summary saved</b><br>E-prescription issued: Paracetamol, 2 doses a day for 5 days.</div>':`<div class="row">${inp("ci","Type a message…",'style="flex:1"')}<button class="bt pr" data-a="sd">Send</button></div><div class="row"><button class="bt" data-a="sr">Share records</button><button class="bt" data-a="en">End call</button></div>`}`},
+{t:"Consult",m:"Connecting you with your doctor…",c:"doc",h:"End the consultation to continue.",v:()=>{const sp=dc()[2],kb=KB[sp],md=S.appt.mode;if(!S.msgs.length)S.msgs.push(["",`Hello, I’m ${dc()[1]} (${sp}). We can talk about ${kb.g}. What would you like to know?`]);
+const q=Object.keys(kb.c).map(n=>["Tell me about "+n.toLowerCase(),n]).concat(S.ctx&&kb.c[S.ctx]?[["What causes it?","Causes"],["What damage can it do?","Damage"],["How is it repaired?","Repair"],["Which medicines are used?","Medicines"],["Any care tips?","Care tips"]]:[]);
+return`<h2>${ML[md]} consultation</h2><p>${sp} with ${dc()[1]}. Educational guidance only; your doctor confirms any treatment.</p>
+${md=="VIDEO"?'<div class="vd"><svg viewBox="0 0 100 120"><use href="#doc"/></svg><div class="me">You</div></div>':""}
+<div class="ms" id="ms">${S.msgs.map(m=>`<div class="m ${m[0]}">${E(m[1])}</div>`).join("")}</div>
+${S.ended?`<div class="cd on"><b>Visit summary saved</b><br>E-prescription (demo): ${kb.ep}</div>`:`<div class="row">${chips(q,null,"q")}</div><div class="row">${inp("ci","Ask about "+sp.toLowerCase()+" topics…",'style="flex:1"')}<button class="bt pr" data-a="sd">Send</button></div><div class="row"><button class="bt" data-a="sr">Share records</button><button class="bt" data-a="en">End consultation</button></div>`}`}},
 {t:"Pay",m:"Verifying payment, two steps…",c:"ph",h:"Complete the payment to continue.",v:()=>{const p=S.pm;
 const fl=p=="UPI"?inp("up","UPI ID, e.g. name@bank"):p=="CARD"?`${inp("cn","Card number",'inputmode=numeric maxlength=19')}${inp("cm","Name on card")}${inp("ce","Expiry MM/YY","maxlength=5")}${inp("cv","CVV","type=password inputmode=numeric maxlength=3")}`:`${sl("nb",["SBI","HDFC","ICICI","Axis","Kotak"])}${inp("ni","Customer ID")}${inp("np","Password","type=password")}`;
 return`<h2>Pay securely</h2><p>Payments above ${F(5000)} need a one-time code. Demo only: nothing leaves this page, so never type real card or bank details. Demo card: 4242 4242 4242 4242.</p>
@@ -153,7 +189,8 @@ const bad=m=>{S.err=m;R()},nag=()=>{const h=$("#ht");h.className="ht";h.offsetWi
 const A={
 th(){const d=document.documentElement,c=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=c=="dark"?"light":"dark"},
 go(i){i=+i;if(i==S.step)return;if(i>S.step&&!can(i))return nag();const s=steps[i];S.err="";load(s.m,s.c,()=>{S.step=i;if(i==5&&S.f.am==null)S.f.am=String(S.appt.fee);R()},1100)},
-pv(){S.step>0&&A.go(S.step-1)},nx(){if(!done[S.step]()||S.step==6)return nag();A.go(S.step+1)},
+pv(){let n=S.step-1;while(n>0&&!on(n))n--;S.step>0&&A.go(n)},nx(){if(!done[S.step]()||S.step==6)return nag();let n=S.step+1;while(!on(n))n++;A.go(n)},
+q(v){S.f.ci=v;A.sd()},
 sel(v){S.sel=+v;S.err="";R()},
 add(){const n=(S.f.fn||"").trim(),a=Number(S.f.fa),r=(S.f.fr||"").trim()||"Member";
 if(!/^[A-Za-z ]{2,30}$/.test(n))return bad("Enter a name using letters only.");
@@ -165,10 +202,10 @@ rx(){const n=(S.f.xm||"").trim(),d=Number(S.f.xd),l=Number(S.f.xn);if(n.length<2
 if(!(d>=1&&d<=3&&Number.isInteger(d))||!(l>=1&&l<=90&&Number.isInteger(l)))return bad("Doses must be 1 to 3 a day and days 1 to 90.");
 mem().rx.push({m:L(n),d,l});["xm","xd","xn"].forEach(k=>delete S.f[k]);S.err="";R()},
 rr(v){mem().rec.splice(+v,1);R()},xr(v){mem().rx.splice(+v,1);R()},
-sp(v){S.spec=v;R()},dc(v){S.doc=+v;R()},md(v){S.mode=v;R()},
+sp(v){S.spec=v;R()},dc(v){S.doc=+v;S.ctx=null;S.msgs=[];R()},md(v){S.mode=v;R()},
 bk(){const k=S.sl[S.doc]>0;if(k)S.sl[S.doc]--;S.appt={id:String(1e7+Math.random()*9e7|0),st:k?"CONFIRMED":"WL/1",fee:fee(),d:dc()[1],n:mem().n,mode:S.mode};note("Appointment "+S.appt.id+" is "+S.appt.st);R()},
-sd(){const t=(S.f.ci||"").trim();if(!t)return;S.msgs.push(["u",t]);delete S.f.ci;R();setTimeout(()=>{S.msgs.push(["",rd(["I can see your reports. Thanks for sharing.","Any allergies I should know about?","Let’s start with a short course and review in 5 days."])]);R()},900)},
-sr(){S.msgs.push(["u","Shared: "+mem().rec.length+" record(s)"]);R()},
+sd(){const t=(S.f.ci||"").trim();if(!t)return;S.msgs.push(["u",t]);delete S.f.ci;R();setTimeout(()=>{S.msgs.push(["",reply(t)]);R()},900)},
+sr(){const n=mem().rec.length+mem().rx.length;S.msgs.push(["u","Shared: "+n+" item(s) from "+mem().n+"’s folder"]);R();setTimeout(()=>{S.msgs.push(["","Thanks, I’ve reviewed the "+n+" item(s) you shared."]);R()},700)},
 en(){S.ended=true;note("Consultation finished, e-prescription issued");R()},
 pm(v){S.pm=v;S.err="";R()},
 py(){const a=Number(S.f.am),p=S.pm,f=S.f;if(!(a>0))return bad("Enter an amount above zero.");
@@ -183,12 +220,12 @@ if(a>5000){if(!S.otp){S.otp=String(1e3+Math.random()*9e3|0);S.err="";return R()}
 S.otp=null;S.err="";["cn","cv","np","ot"].forEach(k=>delete f[k]);S.txn="TXN"+(1e5+Math.random()*9e5|0);note("Payment of "+F(a)+" by "+({UPI:"UPI",CARD:"card",NET:"net banking"})[p]+" done");R()},
 clm(){const a=Number(S.f.cl);if(!(a>0))return bad("Enter a claim amount above zero.");const ok=Math.min(a,S.cover);S.cover-=ok;S.claimed=true;S.err="";delete S.f.cl;note("Claim of "+F(a)+" "+(ok==a?"APPROVED":ok>0?"PARTIAL":"REJECTED")+", approved "+F(ok));R()}
 };
-function R(){for(let j=0;j<S.step;j++)if(!done[j]()){S.step=j;break}
+function R(){for(let j=0;j<S.step;j++)if(on(j)&&!done[j]()){S.step=j;break}
 const p=$("#p");p.style.animation="none";p.offsetWidth;p.style.animation="";p.innerHTML=steps[S.step].v();
-$("#n").innerHTML=steps.map((s,i)=>`<button class="${i==S.step?"on":i<S.step?"dn":""} ${i>S.step&&!can(i)?"lk":""}" data-a="go" data-v="${i}"><b>${i<S.step?"✓":i+1}</b>${s.t}</button>`).join("");
+let k=0;$("#n").innerHTML=steps.map((s,i)=>{if(!on(i))return"";k++;return`<button class="${i==S.step?"on":i<S.step?"dn":""} ${i>S.step&&!can(i)?"lk":""}" data-a="go" data-v="${i}"><b>${i<S.step?"✓":k}</b>${s.t}</button>`}).join("");
 const d=done[S.step]();$("#ht").className="ht";$("#ht").textContent=d?(S.step==6?"All set. Thank you for using Medical Care.":"Step complete. You can continue."):steps[S.step].h;
-$("#nx").textContent=S.step==6?"Done":"Next step";$("#nx").classList.toggle("dis",!d||S.step==6);$("#pv").classList.toggle("dis",S.step==0)}
-let tm;function load(msg,c,cb,ms){const l=$("#ld"),b=$("#lb");clearTimeout(tm);$("#lcs").innerHTML=`<use href="#${c}"/>`;$("#lm").textContent=msg;l.classList.remove("h");b.style.transition="none";b.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=`width ${ms}ms linear`;b.style.width="100%"}));
+$("#nx").textContent=S.step==6?"Done":"Next step";$("#nx").classList.toggle("dis",!d||S.step==6);$("#pv").classList.toggle("dis",S.step==0);const ms=$("#ms");if(ms)ms.scrollTop=ms.scrollHeight}
+let tm;function load(msg,c,cb,ms){const l=$("#ld"),b=$("#lb");clearTimeout(tm);$("#lcs").innerHTML=`<use href="#${c}"/>`;$("#lm").textContent=msg;$("#nw").textContent=rd(FX);l.classList.remove("h");b.style.transition="none";b.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=`width ${ms}ms linear`;b.style.width="100%"}));
 tm=setTimeout(()=>{cb();l.classList.add("h")},ms)}
 function fl(){const h=document.documentElement,m=h.scrollHeight-innerHeight,p=m>0?Math.min(1,scrollY/m):0;$("#fl").style.transform=`translateY(calc(${(1-p)*100}% + ${(1-p)*40}px))`;$("#pc").textContent=Math.round(p*100)+"%"}
 addEventListener("scroll",fl,{passive:true});addEventListener("resize",fl);
@@ -196,7 +233,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(t&
 document.addEventListener("input",e=>{const k=e.target.dataset.k;if(k)S.f[k]=e.target.value});
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.dataset.k=="ci")A.sd()});
 document.addEventListener("pointermove",e=>document.querySelectorAll(".g").forEach(g=>{const r=g.getBoundingClientRect();g.style.setProperty("--mx",e.clientX-r.left+"px");g.style.setProperty("--my",e.clientY-r.top+"px")}));
-load("Warming up your family’s health space…","doc",R,2200);fl();
+fl();setTimeout(()=>{$("#tm").classList.add("h");load("Warming up your family’s health space…","doc",R,2200)},2400);
 </script>
 </body>
 </html>
